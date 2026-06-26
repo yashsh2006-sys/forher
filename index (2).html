@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 3 Months, My sweet peach💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blush:    #FFB3C6;
+    --rose:     #FF6B9D;
+    --deep:     #C2185B;
+    --petal:    #FFE4EE;
+    --cream:    #FFF6F9;
+    --text:     #4A2035;
+    --muted:    #9E6B82;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── FLOATING HEARTS ── */
+  #hearts-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    background: linear-gradient(160deg, #ffe0ec 0%, #ffd6e8 40%, #ffb3c6 100%);
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--deep);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  .hero-date {
+    display: inline-block;
+    background: var(--rose);
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 10px 28px;
+    border-radius: 50px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.4rem;
+    animation: bounce 1.8s ease infinite;
+    opacity: 0.6;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--deep);
+    margin-bottom: 20px;
+  }
+
+  .section-body {
+    font-weight: 300;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 620px;
+  }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blush), var(--rose));
+    border-radius: 2px;
+    margin: 16px 0 28px;
+  }
+
+  /* ── REASONS ── */
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .reason-card {
+    background: #fff;
+    border: 1.5px solid var(--blush);
+    border-radius: 20px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+
+  .reason-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 80px; height: 80px;
+    background: var(--petal);
+    border-radius: 50%;
+  }
+
+  .reason-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(194,24,91,0.12);
+  }
+
+  .reason-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--blush);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .reason-text {
+    font-weight: 300;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  /* ── PHOTOS ── */
+  .photo-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .photo-slot {
+    aspect-ratio: 1;
+    border-radius: 18px;
+    background: var(--petal);
+    border: 2px dashed var(--blush);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--rose);
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .photo-slot:hover { border-color: var(--rose); }
+
+  .photo-slot input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .photo-slot img {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  .photo-icon { font-size: 2rem; pointer-events: none; }
+
+  /* ── LETTER ── */
+  .letter-wrap {
+    background: #fff;
+    border: 1.5px solid var(--blush);
+    border-radius: 24px;
+    padding: 48px 44px;
+    position: relative;
+    margin-top: 32px;
+    box-shadow: 0 8px 40px rgba(255,107,157,0.07);
+  }
+
+  .letter-wrap::before {
+    content: '❝';
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: var(--petal);
+    position: absolute;
+    top: 10px; left: 24px;
+    line-height: 1;
+  }
+
+  .letter-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 2;
+    color: var(--text);
+    position: relative;
+  }
+
+  .letter-sign {
+    margin-top: 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--rose);
+    text-align: right;
+  }
+
+  /* ── COUNTDOWN ── */
+  .countdown-block {
+    background: linear-gradient(135deg, var(--rose), var(--deep));
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    color: #fff;
+    margin-top: 40px;
+  }
+
+  .countdown-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    opacity: 0.9;
+  }
+
+  .countdown-date {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 32px;
+  }
+
+  .countdown-digits {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .digit-block {
+    background: rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 20px 24px;
+    min-width: 80px;
+  }
+
+  .digit-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    display: block;
+    line-height: 1;
+  }
+
+  .digit-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 24px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-heart {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 12px;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  .footer-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+
+  /* ── POPUP ── */
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(74,32,53,0.45);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+    padding: 24px;
+  }
+
+  .popup-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .popup-box {
+    background: #fff;
+    border-radius: 28px;
+    padding: 48px 40px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    transform: scale(0.85) translateY(20px);
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 30px 80px rgba(194,24,91,0.2);
+  }
+
+  .popup-overlay.active .popup-box {
+    transform: scale(1) translateY(0);
+  }
+
+  .popup-emoji { font-size: 3rem; display: block; margin-bottom: 16px; }
+
+  .popup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--deep);
+    margin-bottom: 12px;
+  }
+
+  .popup-msg {
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .popup-btn {
+    background: linear-gradient(135deg, var(--rose), var(--deep));
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 36px;
+    font-size: 0.9rem;
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .popup-btn:hover { opacity: 0.88; transform: scale(1.04); }
+
+  .popup-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: none; border: none;
+    font-size: 1.2rem;
+    color: var(--muted);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .popup-close:hover { opacity: 1; }
+
+  /* ── CONFETTI BTN ── */
+  .confetti-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--petal);
+    color: var(--rose);
+    border: 2px solid var(--blush);
+    border-radius: 50px;
+    padding: 12px 28px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 24px;
+  }
+  .confetti-btn:hover { background: var(--blush); transform: scale(1.04); }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.18); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .photo-strip { grid-template-columns: repeat(2, 1fr); }
+    .letter-wrap { padding: 36px 24px; }
+    .countdown-block { padding: 36px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── LOCK SCREEN ── -->
+<div id="lock-screen" style="
+  position:fixed;inset:0;z-index:99999;
+  background:linear-gradient(160deg,#ffe0ec 0%,#ffd6e8 40%,#ffb3c6 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:32px;
+  font-family:'Lato',sans-serif;
+">
+  <div style="font-size:3.5rem;margin-bottom:20px;animation:lockPulse 1.4s ease-in-out infinite;">🔒</div>
+  <p style="font-size:0.75rem;letter-spacing:0.35em;text-transform:uppercase;color:#C2185B;margin-bottom:12px;">A little something is waiting for you</p>
+  <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,7vw,4rem);color:#C2185B;line-height:1.15;margin-bottom:16px;">
+    This unlocks on<br><em style="color:#FF6B9D;">July 4th</em> 🩷
+  </h1>
+  <p style="font-weight:300;font-size:1rem;color:#9E6B82;max-width:380px;line-height:1.8;margin-bottom:40px;">
+    Something special is being kept safe for you until the clock strikes midnight. Check back then. 🌙
+  </p>
+  <div id="lock-countdown" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:40px;"></div>
+  <p style="font-size:0.78rem;color:#C2185B;opacity:0.6;letter-spacing:0.1em;">unlocks at 12:00 AM · 4 July 2026 · BST</p>
+</div>
+
+<!-- ── MAIN SITE (hidden until unlock) ── -->
+<div id="main-site" style="display:none;">
+
+<!-- Floating hearts canvas -->
+<canvas id="hearts-canvas"></canvas>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <p class="hero-eyebrow">To my favourite person in the world</p>
+  <h1 class="hero-title">Happy <em>3 Months,</em><br>My Sweet Peach 💕</h1>
+  <p class="hero-sub">Distance means so little when someone means so much. Every single day with you has been a gift I didn't know I needed.</p>
+  <span class="hero-date">✨ July 4th, 2026 ✨</span>
+  <span class="scroll-hint">↓</span>
+</div>
+
+<!-- ── REASONS ── -->
+<section>
+  <p class="section-label">The little things</p>
+  <h2 class="section-title">Reasons I love you</h2>
+  <div class="divider"></div>
+  <p class="section-body">I could write a whole book but my handwriting sucks LOL so, here are just a few of the reasons you make my world brighter every single day (on a website).</p>
+
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <div class="reason-num">01</div>
+      <p class="reason-text">The way you laugh it's my favourite sound in the entire world (lwk tho sometimes you start doing your screech and it makes me laugh too so it's even funnier).</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">02</div>
+      <p class="reason-text">You make every ordinary moment feel like something worth remembering, even if it's just grocery shopping with you or laundry, everything feels so amazing and something I want to remember for the rest of my life.</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">03</div>
+      <p class="reason-text">Even when we are so far away, you somehow always know exactly what I need to hear.</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">04</div>
+      <p class="reason-text">Your kindness is the kind that changes people. It changed me (W rizz?).</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">05</div>
+      <p class="reason-text">You're my first thought in the morning and the last one before I sleep.</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">06</div>
+      <p class="reason-text">The distance is hard but you make every second of the wait worth it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PHOTOS ── -->
+<section>
+  <p class="section-label">Our story</p>
+  <h2 class="section-title">Us, in pictures 📸</h2>
+  <div class="divider"></div>
+  <p class="section-body">Click any frame to add your favourite photo together. This is your little gallery you can fill it with your most precious memories with me.</p>
+
+  <div class="photo-strip">
+    <div class="photo-slot" id="slot0">
+      <input type="file" accept="image/*" onchange="loadPhoto(event, 0)">
+      <span class="photo-icon">🌸</span>
+      <span>Add a photo</span>
+    </div>
+    <div class="photo-slot" id="slot1">
+      <input type="file" accept="image/*" onchange="loadPhoto(event, 1)">
+      <span class="photo-icon">💕</span>
+      <span>Add a photo</span>
+    </div>
+    <div class="photo-slot" id="slot2">
+      <input type="file" accept="image/*" onchange="loadPhoto(event, 2)">
+      <span class="photo-icon">✨</span>
+      <span>Add a photo</span>
+    </div>
+    <div class="photo-slot" id="slot3">
+      <input type="file" accept="image/*" onchange="loadPhoto(event, 3)">
+      <span class="photo-icon">🌷</span>
+      <span>Add a photo</span>
+    </div>
+    <div class="photo-slot" id="slot4">
+      <input type="file" accept="image/*" onchange="loadPhoto(event, 4)">
+      <span class="photo-icon">💌</span>
+      <span>Add a photo</span>
+    </div>
+    <div class="photo-slot" id="slot5">
+      <input type="file" accept="image/*" onchange="loadPhoto(event, 5)">
+      <span class="photo-icon">🌹</span>
+      <span>Add a photo</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── LETTER ── -->
+<section>
+  <p class="section-label">From my heart</p>
+  <h2 class="section-title">A letter to you 💌</h2>
+  <div class="divider"></div>
+
+  <div class="letter-wrap">
+    <p class="letter-text">
+      Three months. It sounds small on a calendar, but it's been three months of learning your voice,
+      your laugh, your silences. Three months of calls that run too long because neither of us wants
+      to be the one to say goodnight. Three months of missing you in a way that somehow feels sweet
+      because it means you matter more than distance ever could.<br><br>
+      Long-distance is not easy. And I'm not gonna act like it is, but it has also shown me something beautiful, that what we have
+      is real, sturdy, and worth the wait. Every time we talk, I fall a little more in love with you.<br><br>
+      You are my favourite adventure, my softest place to land, my person. I can't wait for all the
+      months and all the years still to come. 🩷
+    </p>
+    <p class="letter-sign">— Forever your punchubby xx</p>
+  </div>
+</section>
+
+<!-- ── COUNTDOWN ── -->
+<section>
+  <p class="section-label">Next chapter</p>
+  <h2 class="section-title">Counting down to July 4th 🎆</h2>
+  <div class="divider"></div>
+  <p class="section-body">Our little anniversary, I wait for every tick of the clock.</p>
+
+  <div class="countdown-block">
+    <p class="countdown-title">Our 3-Month Anniversary</p>
+    <p class="countdown-date">July 4th, 2026</p>
+    <div class="countdown-digits" id="countdown"></div>
+  </div>
+
+  <button class="confetti-btn" onclick="launchConfetti()">🎉 Celebrate with confetti!</button>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-heart">💗</span>
+  <p class="footer-text">"I exist in two places here, and whereever you are."</p>
+</footer>
+
+<!-- ── POPUP OVERLAY ── -->
+<div class="popup-overlay" id="popup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <span class="popup-emoji" id="popup-emoji">💕</span>
+    <h2 class="popup-title" id="popup-title">Hey you 🩷</h2>
+    <p class="popup-msg" id="popup-msg">Just wanted to remind you how much you are loved today.</p>
+    <button class="popup-btn" onclick="closePopup()">Aww, I love you too 💗</button>
+  </div>
+</div>
+
+</div><!-- end #main-site -->
+
+<script>
+  /* ── LOCK SCREEN LOGIC ── */
+  // July 4 2026 00:00:00 BST = UTC+1 → 2026-07-03T23:00:00Z
+  const UNLOCK = new Date('2026-07-03T23:00:00Z');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function lockDigit(n, l){
+    return `<div style="background:rgba(255,255,255,0.55);border-radius:16px;padding:18px 22px;min-width:72px;text-align:center;">
+      <span style="font-family:'Playfair Display',serif;font-size:2.4rem;color:#C2185B;display:block;line-height:1;">${pad(n)}</span>
+      <span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:#9E6B82;margin-top:6px;display:block;">${l}</span>
+    </div>`;
+  }
+
+  function tickLock(){
+    const now  = new Date();
+    const diff = UNLOCK - now;
+    if(diff <= 0){
+      // Unlock!
+      document.getElementById('lock-screen').style.display = 'none';
+      document.getElementById('main-site').style.display   = '';
+      clearInterval(lockTimer);
+      // Kick off everything that needs the DOM visible
+      initSite();
+      return;
+    }
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    document.getElementById('lock-countdown').innerHTML =
+      lockDigit(d,'days') + lockDigit(h,'hours') + lockDigit(m,'mins') + lockDigit(s,'secs');
+  }
+
+  const lockTimer = setInterval(tickLock, 1000);
+  tickLock();
+
+  function initSite(){
+  /* ── FLOATING HEARTS ── */
+  const canvas = document.getElementById('hearts-canvas');
+  const ctx = canvas.getContext('2d');
+  let hearts = [];
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Heart {
+    constructor() { this.reset(true); }
+    reset(initial = false) {
+      this.x    = Math.random() * canvas.width;
+      this.y    = initial ? Math.random() * canvas.height : canvas.height + 20;
+      this.size = 8 + Math.random() * 14;
+      this.speed= 0.4 + Math.random() * 0.7;
+      this.drift= (Math.random() - 0.5) * 0.6;
+      this.alpha= 0.12 + Math.random() * 0.22;
+      this.rotation = Math.random() * Math.PI * 2;
+      this.rotSpeed = (Math.random() - 0.5) * 0.02;
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.alpha;
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rotation);
+      ctx.fillStyle = '#FF6B9D';
+      ctx.beginPath();
+      const s = this.size;
+      ctx.moveTo(0, -s * 0.3);
+      ctx.bezierCurveTo( s * 0.5, -s, s, -s * 0.3,  0,  s * 0.6);
+      ctx.bezierCurveTo(-s,       -s * 0.3, -s * 0.5, -s, 0, -s * 0.3);
+      ctx.fill();
+      ctx.restore();
+    }
+    update() {
+      this.y -= this.speed;
+      this.x += this.drift;
+      this.rotation += this.rotSpeed;
+      if (this.y < -this.size) this.reset();
+    }
+  }
+
+  for (let i = 0; i < 28; i++) hearts.push(new Heart());
+
+  function animHearts() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hearts.forEach(h => { h.update(); h.draw(); });
+    requestAnimationFrame(animHearts);
+  }
+  animHearts();
+
+  /* ── COUNTDOWN ── */
+  function updateCountdown() {
+    const target = new Date('2026-07-04T00:00:00');
+    const now    = new Date();
+    const diff   = target - now;
+
+    if (diff <= 0) {
+      document.getElementById('countdown').innerHTML =
+        '<div class="digit-block"><span class="digit-num">🎉</span><span class="digit-label">It\'s today!</span></div>';
+      return;
+    }
+    const days    = Math.floor(diff / 86400000);
+    const hours   = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000)  / 60000);
+    const seconds = Math.floor((diff % 60000)    / 1000);
+
+    const el = (n, l) => `<div class="digit-block"><span class="digit-num">${String(n).padStart(2,'0')}</span><span class="digit-label">${l}</span></div>`;
+    document.getElementById('countdown').innerHTML =
+      el(days,'days') + el(hours,'hours') + el(minutes,'mins') + el(seconds,'secs');
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  /* ── PHOTOS ── */
+  function loadPhoto(e, idx) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const slot = document.getElementById('slot' + idx);
+    const reader = new FileReader();
+    reader.onload = ev => {
+      // Remove any existing img
+      slot.querySelectorAll('img,.photo-icon,span:not(input)').forEach(el => el.remove());
+      const img = document.createElement('img');
+      img.src = ev.target.result;
+      slot.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ── POPUPS ── */
+  const messages = [
+    { emoji:'💌', title:'I miss you so much bebe', msg:'The distance is hard but every second apart makes me appreciate every second with you even more :). 🩷' },
+    { emoji:'🌸', title:'You\'re my favourite', msg:'Out of everyone in the world, you\'re the one I\'d choose every single time, no matter what.' },
+    { emoji:'✈️', title:'One day soon…', msg:'Imagine waking up in the same city. Holding hands. No goodbyes on a screen. I\'m living for that day. 💕' },
+    { emoji:'🌙', title:'Goodnight, wherever you are', msg:'I hope wherever you are right now, you feel how much you\'re loved. Sleep knowing you\'re my last thought tonight. 🌙' },
+    { emoji:'🎆', title:'Happy Anniversary!', msg:'Three whole months of you, and somehow, I love you more today than I did on day one. 💗' },
+  ];
+
+  let popupQueue  = [...messages];
+  let popupTimer;
+
+  function showRandomPopup() {
+    if (popupQueue.length === 0) popupQueue = [...messages];
+    const m = popupQueue.splice(Math.floor(Math.random() * popupQueue.length), 1)[0];
+    document.getElementById('popup-emoji').textContent = m.emoji;
+    document.getElementById('popup-title').textContent = m.title;
+    document.getElementById('popup-msg').textContent   = m.msg;
+    document.getElementById('popup').classList.add('active');
+    clearTimeout(popupTimer);
+    popupTimer = setTimeout(scheduleNext, 12000);
+  }
+
+  function closePopup() {
+    document.getElementById('popup').classList.remove('active');
+    clearTimeout(popupTimer);
+    scheduleNext();
+  }
+
+  function scheduleNext() {
+    const delay = 14000 + Math.random() * 20000; // 14–34 s
+    popupTimer = setTimeout(showRandomPopup, delay);
+  }
+
+  // Show welcome popup right away
+  setTimeout(showRandomPopup, 2000);
+
+  /* ── CONFETTI ── */
+  function launchConfetti() {
+    const colors = ['#FF6B9D','#FFB3C6','#C2185B','#FFD6E8','#ff85b3','#fff'];
+    for (let i = 0; i < 140; i++) {
+      const div = document.createElement('div');
+      const size = 6 + Math.random() * 8;
+      Object.assign(div.style, {
+        position: 'fixed',
+        top: '-10px',
+        left: Math.random() * 100 + 'vw',
+        width:  size + 'px',
+        height: size + 'px',
+        background: colors[Math.floor(Math.random() * colors.length)],
+        borderRadius: Math.random() > 0.5 ? '50%' : '2px',
+        opacity: 1,
+        zIndex: 9999,
+        pointerEvents: 'none',
+        transform: 'rotate(' + Math.random() * 360 + 'deg)',
+        transition: `top ${1.8 + Math.random()}s ease, left ${0.4 + Math.random() * 0.6}s ease, opacity 0.4s ease ${1.5 + Math.random() * 0.5}s`
+      });
+      document.body.appendChild(div);
+      setTimeout(() => {
+        div.style.top     = (60 + Math.random() * 50) + 'vh';
+        div.style.left    = (parseFloat(div.style.left) + (Math.random() - 0.5) * 10) + 'vw';
+        div.style.opacity = 0;
+      }, 20);
+      setTimeout(() => div.remove(), 2800);
+    }
+  }
+  } // end initSite()
+
+  /* ── LOCK SCREEN KEYFRAME (injected via JS so it works before fonts load) ── */
+  const ks = document.createElement('style');
+  ks.textContent = `@keyframes lockPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.18)} }`;
+  document.head.appendChild(ks);
+</script>
+</body>
+</html>
